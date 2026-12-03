@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kiada-example-com
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: kiada.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: kiada
+                port:
+                  number: 80 # can also use "name: http"  instead of "number: 80"
