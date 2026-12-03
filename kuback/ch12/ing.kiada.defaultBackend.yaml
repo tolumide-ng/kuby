@@ -1,0 +1,38 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kiada
+spec:
+  defaultBackend:
+    service:
+      name: fun404
+      port:
+        name: http
+  rules:
+    - host: kiada.example.com
+      http:
+        paths:
+          - pathType: Prefix
+            path: /
+            backend:
+              service:
+                name: kiada
+                port:
+                  name: http
+    - host: api.example.com
+      http:
+        paths:
+          - pathType: Exact
+            path: /quote
+            backend:
+              service:
+                name: quote
+                port:
+                  name: http
+          - pathType: Prefix
+            path: /questions
+            backend:
+              service:
+                name: quiz
+                port:
+                  name: http
