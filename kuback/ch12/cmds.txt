@@ -1,0 +1,9 @@
+# creates the key and value
+$ openssl req -x509 -newkey rsa:2048 -keyout example.key -out example.crt \
+  -sha256 -days 7300 -nodes \
+  -subj '/CN=*.example.com' \
+  -addext 'subjectAltName = DNS:*.example.com'
+
+
+# Stores the key + value into k8s secret
+$ kubectl create secret tls tls-example-com --cert=example.crt --key=example.key
