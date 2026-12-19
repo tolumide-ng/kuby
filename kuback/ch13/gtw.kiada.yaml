@@ -1,13 +1,13 @@
-apiVersion: gateway.networking.k8s.io/v1
-kind: Gateway
+apiVersion: gateway.networking.k8s.io/v1alpha2
+kind: TLSRoute
 metadata:
- name: kiada
- labels:
-  suite: kiada
+  name: kiada
 spec:
- gatewayClassName: istio
- listeners:
-  - name: http
-    port: 80
-    protocol: HTTP
-    hostname: '*.example.com'
+  parentRefs:
+  - name: kiada
+  hostnames:
+  - kiada.example.com
+  rules:
+  - backendRefs:
+    - name: kiada-stable
+      port: 443
